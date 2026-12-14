@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A small, dependency-free frontend playground for focused work."
+    />
+    <title>Tempo — Frontend Playground</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Tempo 首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Tempo</span>
+      </a>
+
+      <div class="header-actions">
+        <span class="eyebrow">Vanilla HTML · CSS · JS</span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深色模式">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="kicker"><span></span> A tiny focus dashboard</p>
+          <h1 id="hero-title">
+            Make a little room
+            <span>for momentum.</span>
+          </h1>
+          <p class="lede">
+            一个无需构建工具的前端测试页。选择今天的工作节奏，启动一轮专注计时，
+            所有状态都会保存在浏览器本地。
+          </p>
+
+          <div class="mode-picker" role="group" aria-label="选择工作模式">
+            <button class="mode-button is-active" type="button" data-mode="design">
+              Design
+            </button>
+            <button class="mode-button" type="button" data-mode="build">Build</button>
+            <button class="mode-button" type="button" data-mode="review">Review</button>
+          </div>
+        </div>
+
+        <article class="focus-card" aria-labelledby="timer-label">
+          <div class="focus-card-top">
+            <div>
+              <p class="card-label">Current session</p>
+              <h2 id="timer-label">Focus sprint</h2>
+            </div>
+            <span class="status-pill" id="timer-status">Ready</span>
+          </div>
+
+          <div class="timer-wrap">
+            <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
+              <circle class="ring-track" cx="120" cy="120" r="104"></circle>
+              <circle
+                class="ring-progress"
+                id="ring-progress"
+                cx="120"
+                cy="120"
+                r="104"
+              ></circle>
+            </svg>
+            <div class="timer-center">
+              <span class="live-clock" id="live-clock">--:--</span>
+              <time class="timer-value" id="timer-value" datetime="PT25M">25:00</time>
+              <span class="timer-caption" id="timer-caption">25 minute sprint</span>
+            </div>
+          </div>
+
+          <div class="timer-actions">
+            <button class="primary-button" id="timer-toggle" type="button">开始专注</button>
+            <button class="secondary-button" id="timer-reset" type="button">重置</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="insights" aria-labelledby="insights-title">
+        <div class="section-heading">
+          <div>
+            <p class="card-label">Today at a glance</p>
+            <h2 id="insights-title">Small signals, clear progress.</h2>
+          </div>
+          <p class="section-note" id="mode-note">Shape the first idea before polishing it.</p>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <span class="metric-icon warm" aria-hidden="true"></span>
+            <p>Sessions</p>
+            <strong id="session-count">0</strong>
+            <span>completed today</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon mint" aria-hidden="true"></span>
+            <p>Focus time</p>
+            <strong><span id="focus-minutes">0</span><small>m</small></strong>
+            <span>quiet minutes</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon blue" aria-hidden="true"></span>
+            <p>Current rhythm</p>
+            <strong id="rhythm-label">Steady</strong>
+            <span>based on your mode</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="activity" aria-labelledby="activity-title">
+        <div>
+          <p class="card-label">This week</p>
+          <h2 id="activity-title">A calmer way to move.</h2>
+          <p>
+            每完成一轮计时，当天对应的能量柱就会增长。它只是浏览器里的一个小型演示，
+            不依赖服务器或第三方服务。
+          </p>
+        </div>
+
+        <div class="week-chart" id="week-chart" aria-label="本周专注活动"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built as a small GitHub test project.</p>
+      <p>No frameworks. No tracking. Just the basics.</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./assets/app.js"></script>
+  </body>
+</html>
